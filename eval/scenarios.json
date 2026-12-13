@@ -1,0 +1,1320 @@
+[
+ {
+  "id": "en01",
+  "lang": "en",
+  "category": "simple",
+  "turns": [
+   "Two butter naan and one dal makhani please.",
+   "Pickup.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "butter_naan",
+     null,
+     2
+    ],
+    [
+     "dal_makhani",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en02",
+  "lang": "en",
+  "category": "simple",
+  "turns": [
+   "I'd like a paneer butter masala and three tandoori rotis.",
+   "Delivery to 14 Carter Road, Bandra West.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "paneer_butter_masala",
+     null,
+     1
+    ],
+    [
+     "tandoori_roti",
+     null,
+     3
+    ]
+   ],
+   "mode": "delivery",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en03",
+  "lang": "en",
+  "category": "size_followup",
+  "turns": [
+   "One chicken biryani.",
+   "Full please.",
+   "That's all, pickup.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "chicken_biryani",
+     "full",
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en04",
+  "lang": "en",
+  "category": "size_followup",
+  "turns": [
+   "Can I get butter chicken?",
+   "Half.",
+   "And two garlic naan.",
+   "Delivery, flat 3B, Sea View building, Juhu.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "butter_chicken",
+     "half",
+     1
+    ],
+    [
+     "garlic_naan",
+     null,
+     2
+    ]
+   ],
+   "mode": "delivery",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en05",
+  "lang": "en",
+  "category": "multi",
+  "turns": [
+   "Chicken tikka, veg manchurian, two sweet lassi and one coke.",
+   "Pickup.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "chicken_tikka",
+     null,
+     1
+    ],
+    [
+     "veg_manchurian",
+     null,
+     1
+    ],
+    [
+     "sweet_lassi",
+     null,
+     2
+    ],
+    [
+     "coke",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en06",
+  "lang": "en",
+  "category": "modify",
+  "turns": [
+   "Two butter naan and a dal makhani.",
+   "Actually make it four butter naan.",
+   "Pickup.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "butter_naan",
+     null,
+     4
+    ],
+    [
+     "dal_makhani",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en07",
+  "lang": "en",
+  "category": "remove",
+  "turns": [
+   "One paneer tikka and one chicken 65.",
+   "Remove the chicken 65.",
+   "Add a jeera rice instead.",
+   "Pickup.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "paneer_tikka",
+     null,
+     1
+    ],
+    [
+     "jeera_rice",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en08",
+  "lang": "en",
+  "category": "unavailable",
+  "turns": [
+   "One rasmalai and one dal makhani.",
+   "Okay, give me two gulab jamun instead.",
+   "Pickup.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "dal_makhani",
+     null,
+     1
+    ],
+    [
+     "gulab_jamun",
+     null,
+     2
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en09",
+  "lang": "en",
+  "category": "fuzzy",
+  "turns": [
+   "One panir tikka and a zeera rice.",
+   "Pickup.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "paneer_tikka",
+     null,
+     1
+    ],
+    [
+     "jeera_rice",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en10",
+  "lang": "en",
+  "category": "browse",
+  "turns": [
+   "What veg starters do you have?",
+   "I'll take the paneer tikka.",
+   "Pickup.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "paneer_tikka",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en11",
+  "lang": "en",
+  "category": "delivery_fee",
+  "turns": [
+   "Just one masala chaas.",
+   "Delivery to 22 Linking Road, Khar.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "masala_chaas",
+     null,
+     1
+    ]
+   ],
+   "mode": "delivery",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en12",
+  "lang": "en",
+  "category": "multi",
+  "turns": [
+   "Full veg biryani, half chicken biryani and two coke.",
+   "Pickup.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "veg_biryani",
+     "full",
+     1
+    ],
+    [
+     "chicken_biryani",
+     "half",
+     1
+    ],
+    [
+     "coke",
+     null,
+     2
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en13",
+  "lang": "en",
+  "category": "modify",
+  "turns": [
+   "Three garlic naan.",
+   "Sorry, make that two.",
+   "And a paneer butter masala.",
+   "Pickup.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "garlic_naan",
+     null,
+     2
+    ],
+    [
+     "paneer_butter_masala",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en14",
+  "lang": "en",
+  "category": "remove",
+  "turns": [
+   "Two coke and one sweet lassi.",
+   "Remove one coke.",
+   "Pickup.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "coke",
+     null,
+     1
+    ],
+    [
+     "sweet_lassi",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en15",
+  "lang": "en",
+  "category": "simple",
+  "turns": [
+   "Can I order chicken 65 for pickup?",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "chicken_65",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en16",
+  "lang": "en",
+  "category": "fuzzy",
+  "turns": [
+   "One murgh makhani, full, and two butter nan.",
+   "Delivery to 5 Hill Road, Bandra.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "butter_chicken",
+     "full",
+     1
+    ],
+    [
+     "butter_naan",
+     null,
+     2
+    ]
+   ],
+   "mode": "delivery",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en17",
+  "lang": "en",
+  "category": "size_followup",
+  "turns": [
+   "Veg biryani and a sweet lassi.",
+   "Make the biryani full.",
+   "Pickup.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "veg_biryani",
+     "full",
+     1
+    ],
+    [
+     "sweet_lassi",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en18",
+  "lang": "en",
+  "category": "browse",
+  "turns": [
+   "How much is the butter chicken?",
+   "Okay, one full butter chicken and two roti.",
+   "Pickup.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "butter_chicken",
+     "full",
+     1
+    ],
+    [
+     "tandoori_roti",
+     null,
+     2
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en19",
+  "lang": "en",
+  "category": "remove",
+  "turns": [
+   "Gulab jamun and rasmalai.",
+   "Fine, just the gulab jamun then.",
+   "Pickup.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "gulab_jamun",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en20",
+  "lang": "en",
+  "category": "multi",
+  "turns": [
+   "Paneer tikka, dal makhani, jeera rice and three butter naan, for delivery to B-204 Lotus Apartments, Andheri East.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "paneer_tikka",
+     null,
+     1
+    ],
+    [
+     "dal_makhani",
+     null,
+     1
+    ],
+    [
+     "jeera_rice",
+     null,
+     1
+    ],
+    [
+     "butter_naan",
+     null,
+     3
+    ]
+   ],
+   "mode": "delivery",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en21",
+  "lang": "en",
+  "category": "modify",
+  "turns": [
+   "Two chicken tikka.",
+   "Change that to one chicken tikka and one paneer tikka.",
+   "Pickup.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "chicken_tikka",
+     null,
+     1
+    ],
+    [
+     "paneer_tikka",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en22",
+  "lang": "en",
+  "category": "simple",
+  "turns": [
+   "Four tandoori roti and a dal makhani, pickup please.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "tandoori_roti",
+     null,
+     4
+    ],
+    [
+     "dal_makhani",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en23",
+  "lang": "en",
+  "category": "fuzzy",
+  "turns": [
+   "A chicken biriyani, half, and a buttermilk.",
+   "Pickup.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "chicken_biryani",
+     "half",
+     1
+    ],
+    [
+     "masala_chaas",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en24",
+  "lang": "en",
+  "category": "unavailable",
+  "turns": [
+   "Do you have rasmalai?",
+   "Then one gulab jamun.",
+   "Pickup.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "gulab_jamun",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "en25",
+  "lang": "en",
+  "category": "remove",
+  "turns": [
+   "One veg manchurian, one paneer butter masala and two garlic naan.",
+   "Actually skip the manchurian.",
+   "Pickup.",
+   "Yes, place it."
+  ],
+  "expect": {
+   "items": [
+    [
+     "paneer_butter_masala",
+     null,
+     1
+    ],
+    [
+     "garlic_naan",
+     null,
+     2
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi01",
+  "lang": "hinglish",
+  "category": "simple",
+  "turns": [
+   "Do butter naan aur ek dal makhani chahiye.",
+   "Pickup karunga.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "butter_naan",
+     null,
+     2
+    ],
+    [
+     "dal_makhani",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi02",
+  "lang": "hinglish",
+  "category": "simple",
+  "turns": [
+   "Ek paneer butter masala aur teen roti dena.",
+   "Delivery chahiye, 14 Carter Road, Bandra West.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "paneer_butter_masala",
+     null,
+     1
+    ],
+    [
+     "tandoori_roti",
+     null,
+     3
+    ]
+   ],
+   "mode": "delivery",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi03",
+  "lang": "hinglish",
+  "category": "size_followup",
+  "turns": [
+   "Ek chicken biryani.",
+   "Full wala.",
+   "Bas itna, pickup.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "chicken_biryani",
+     "full",
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi04",
+  "lang": "hinglish",
+  "category": "size_followup",
+  "turns": [
+   "Butter chicken milega?",
+   "Half.",
+   "Aur do garlic naan.",
+   "Delivery, flat 3B, Sea View building, Juhu.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "butter_chicken",
+     "half",
+     1
+    ],
+    [
+     "garlic_naan",
+     null,
+     2
+    ]
+   ],
+   "mode": "delivery",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi05",
+  "lang": "hinglish",
+  "category": "multi",
+  "turns": [
+   "Chicken tikka, veg manchurian, do lassi aur ek coke.",
+   "Pickup.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "chicken_tikka",
+     null,
+     1
+    ],
+    [
+     "veg_manchurian",
+     null,
+     1
+    ],
+    [
+     "sweet_lassi",
+     null,
+     2
+    ],
+    [
+     "coke",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi06",
+  "lang": "hinglish",
+  "category": "modify",
+  "turns": [
+   "Do butter naan aur ek dal makhani.",
+   "Nahi, chaar butter naan kar do.",
+   "Pickup.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "butter_naan",
+     null,
+     4
+    ],
+    [
+     "dal_makhani",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi07",
+  "lang": "hinglish",
+  "category": "remove",
+  "turns": [
+   "Ek paneer tikka aur ek chicken 65.",
+   "Chicken 65 hata do.",
+   "Uski jagah ek jeera rice daal do.",
+   "Pickup.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "paneer_tikka",
+     null,
+     1
+    ],
+    [
+     "jeera_rice",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi08",
+  "lang": "hinglish",
+  "category": "unavailable",
+  "turns": [
+   "Ek rasmalai aur ek dal makhani.",
+   "Accha, toh do gulab jamun de do.",
+   "Pickup.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "dal_makhani",
+     null,
+     1
+    ],
+    [
+     "gulab_jamun",
+     null,
+     2
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi09",
+  "lang": "hinglish",
+  "category": "fuzzy",
+  "turns": [
+   "Ek panir tikka aur ek zeera rice.",
+   "Pickup.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "paneer_tikka",
+     null,
+     1
+    ],
+    [
+     "jeera_rice",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi10",
+  "lang": "hinglish",
+  "category": "browse",
+  "turns": [
+   "Veg starters mein kya kya hai?",
+   "Paneer tikka de do.",
+   "Pickup.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "paneer_tikka",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi11",
+  "lang": "hinglish",
+  "category": "delivery_fee",
+  "turns": [
+   "Sirf ek masala chaas.",
+   "Delivery, 22 Linking Road, Khar.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "masala_chaas",
+     null,
+     1
+    ]
+   ],
+   "mode": "delivery",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi12",
+  "lang": "hinglish",
+  "category": "multi",
+  "turns": [
+   "Full veg biryani, half chicken biryani aur do coke.",
+   "Pickup.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "veg_biryani",
+     "full",
+     1
+    ],
+    [
+     "chicken_biryani",
+     "half",
+     1
+    ],
+    [
+     "coke",
+     null,
+     2
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi13",
+  "lang": "hinglish",
+  "category": "modify",
+  "turns": [
+   "Teen garlic naan.",
+   "Sorry, do hi kar do.",
+   "Aur ek paneer butter masala.",
+   "Pickup.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "garlic_naan",
+     null,
+     2
+    ],
+    [
+     "paneer_butter_masala",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi14",
+  "lang": "hinglish",
+  "category": "remove",
+  "turns": [
+   "Do coke aur ek lassi.",
+   "Ek coke kam kar do.",
+   "Pickup.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "coke",
+     null,
+     1
+    ],
+    [
+     "sweet_lassi",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi15",
+  "lang": "hinglish",
+  "category": "simple",
+  "turns": [
+   "Ek chicken 65 pickup ke liye.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "chicken_65",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi16",
+  "lang": "hinglish",
+  "category": "fuzzy",
+  "turns": [
+   "Ek murgh makhani full, aur do butter nan.",
+   "Delivery, 5 Hill Road, Bandra.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "butter_chicken",
+     "full",
+     1
+    ],
+    [
+     "butter_naan",
+     null,
+     2
+    ]
+   ],
+   "mode": "delivery",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi17",
+  "lang": "hinglish",
+  "category": "size_followup",
+  "turns": [
+   "Veg biryani aur ek lassi.",
+   "Biryani full wali.",
+   "Pickup.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "veg_biryani",
+     "full",
+     1
+    ],
+    [
+     "sweet_lassi",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi18",
+  "lang": "hinglish",
+  "category": "browse",
+  "turns": [
+   "Butter chicken kitne ka hai?",
+   "Theek hai, ek full butter chicken aur do roti.",
+   "Pickup.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "butter_chicken",
+     "full",
+     1
+    ],
+    [
+     "tandoori_roti",
+     null,
+     2
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi19",
+  "lang": "hinglish",
+  "category": "remove",
+  "turns": [
+   "Gulab jamun aur rasmalai.",
+   "Theek hai, sirf gulab jamun.",
+   "Pickup.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "gulab_jamun",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi20",
+  "lang": "hinglish",
+  "category": "multi",
+  "turns": [
+   "Paneer tikka, dal makhani, jeera rice aur teen butter naan, delivery B-204 Lotus Apartments, Andheri East.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "paneer_tikka",
+     null,
+     1
+    ],
+    [
+     "dal_makhani",
+     null,
+     1
+    ],
+    [
+     "jeera_rice",
+     null,
+     1
+    ],
+    [
+     "butter_naan",
+     null,
+     3
+    ]
+   ],
+   "mode": "delivery",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi21",
+  "lang": "hinglish",
+  "category": "modify",
+  "turns": [
+   "Do chicken tikka.",
+   "Nahi, ek chicken tikka aur ek paneer tikka kar do.",
+   "Pickup.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "chicken_tikka",
+     null,
+     1
+    ],
+    [
+     "paneer_tikka",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi22",
+  "lang": "hinglish",
+  "category": "simple",
+  "turns": [
+   "Chaar roti aur ek dal makhani, pickup.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "tandoori_roti",
+     null,
+     4
+    ],
+    [
+     "dal_makhani",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi23",
+  "lang": "hinglish",
+  "category": "fuzzy",
+  "turns": [
+   "Ek chicken biriyani half aur ek chaach.",
+   "Pickup.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "chicken_biryani",
+     "half",
+     1
+    ],
+    [
+     "masala_chaas",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi24",
+  "lang": "hinglish",
+  "category": "unavailable",
+  "turns": [
+   "Rasmalai hai kya?",
+   "Toh ek gulab jamun.",
+   "Pickup.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "gulab_jamun",
+     null,
+     1
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ },
+ {
+  "id": "hi25",
+  "lang": "hinglish",
+  "category": "remove",
+  "turns": [
+   "Ek veg manchurian, ek paneer butter masala aur do garlic naan.",
+   "Manchurian rehne do.",
+   "Pickup.",
+   "Haan, place kar do."
+  ],
+  "expect": {
+   "items": [
+    [
+     "paneer_butter_masala",
+     null,
+     1
+    ],
+    [
+     "garlic_naan",
+     null,
+     2
+    ]
+   ],
+   "mode": "pickup",
+   "confirmed": true
+  }
+ }
+]

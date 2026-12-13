@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tandoor Junction · Voice orders</title>
+<style>
+  :root { --ink:#1d2330; --muted:#6b7280; --line:#e5e7eb; --accent:#b45309; --bg:#fbfaf7; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:18px 24px; border-bottom:1px solid var(--line); display:flex; align-items:center; gap:16px; }
+  header h1 { font-size:18px; margin:0; }
+  header .sub { color:var(--muted); font-size:13px; }
+  main { display:grid; grid-template-columns: 1fr 320px; gap:20px; padding:20px 24px; max-width:1100px; margin:auto; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; }
+  #log { height:56vh; overflow-y:auto; display:flex; flex-direction:column; gap:8px; }
+  .msg { max-width:80%; padding:8px 12px; border-radius:12px; }
+  .you { align-self:flex-end; background:#fef3c7; }
+  .bot { align-self:flex-start; background:#f3f4f6; }
+  .meta { font-size:12px; color:var(--muted); align-self:center; }
+  .controls { display:flex; gap:8px; margin-top:12px; }
+  button { font:inherit; border:1px solid var(--line); background:#fff; padding:8px 14px; border-radius:8px; cursor:pointer; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  input[type=text] { flex:1; font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; }
+  #state { font-size:13px; color:var(--muted); margin-left:auto; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  td { padding:4px 0; border-bottom:1px solid var(--line); }
+  td.r { text-align:right; }
+  .total td { font-weight:600; border-bottom:none; }
+  .timing { font-size:12px; color:var(--muted); margin-top:12px; white-space:pre-line; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Tandoor Junction</h1><div class="sub">Voice ordering · English &amp; Hinglish · use headphones</div></div>
+  <span id="state">Not connected</span>
+</header>
+<main>
+  <section class="card">
+    <div id="log"></div>
+    <div class="controls">
+      <button id="call" class="primary">Start call</button>
+      <button id="reset">New order</button>
+      <input id="typed" type="text" placeholder="…or type a turn, e.g. do butter naan aur ek dal makhani">
+    </div>
+  </section>
+  <aside class="card">
+    <strong>Order</strong>
+    <table id="order"><tr><td>Nothing yet</td></tr></table>
+    <div class="timing" id="timing"></div>
+  </aside>
+</main>
+<script>
+const logEl = document.getElementById('log'), stateEl = document.getElementById('state');
+let ws, audioCtx, micStream, workletNode, playHead = 0, sources = [], callOn = false;
+
+function addMsg(cls, text) {
+  const d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text;
+  logEl.appendChild(d); logEl.scrollTop = logEl.scrollHeight;
+}
+function addMeta(text) {
+  const d = document.createElement('div'); d.className = 'meta'; d.textContent = text; logEl.appendChild(d);
+}
+
+function connect() {
+  return new Promise(resolve => {
+    ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws');
+    ws.binaryType = 'arraybuffer';
+    ws.onopen = () => { stateEl.textContent = 'Connected'; resolve(); };
+    ws.onclose = () => { stateEl.textContent = 'Disconnected'; };
+    ws.onmessage = ev => typeof ev.data === 'string' ? onJson(JSON.parse(ev.data)) : playPcm(ev.data);
+  });
+}
+
+function onJson(m) {
+  if (m.type === 'transcript' && m.text) addMsg('you', m.text);
+  else if (m.type === 'bot_text') addMsg('bot', m.text);
+  else if (m.type === 'stop_audio') stopPlayback();
+  else if (m.type === 'order') renderOrder(m.order);
+  else if (m.type === 'status' && m.listening) stateEl.textContent = 'Listening…';
+  else if (m.type === 'status' && m.error) addMeta('Error: ' + m.error);
+  else if (m.type === 'timing') {
+    const t = m.timing;
+    document.getElementById('timing').textContent =
+      `Last turn: ${t.voice_to_voice_ms} ms voice-to-voice\n` +
+      `end-of-turn wait ${t.endpoint_wait_ms} · STT ${t.stt_ms} · LLM first text ${t.llm_first_text_ms}` +
+      ` · TTS first audio ${t.tts_first_audio_ms} ms · ${t.tool_calls} tool calls`;
+  }
+}
+
+function renderOrder(o) {
+  const rows = o.lines.map(l => `<tr><td>${l.qty} × ${l.name}${l.size ? ' (' + l.size + ')' : ''}</td><td class="r">₹${l.amount}</td></tr>`);
+  if (!rows.length) rows.push('<tr><td>Nothing yet</td></tr>');
+  if (o.delivery_fee) rows.push(`<tr><td>Delivery</td><td class="r">₹${o.delivery_fee}</td></tr>`);
+  rows.push(`<tr class="total"><td>Total${o.mode ? ' · ' + o.mode : ''}${o.confirmed ? ' · placed ✓' : ''}</td><td class="r">₹${o.total}</td></tr>`);
+  document.getElementById('order').innerHTML = rows.join('');
+}
+
+// ---- playback: 4-byte sample rate header + int16 PCM, scheduled back to back ----
+function ensureCtx() { if (!audioCtx) audioCtx = new AudioContext(); return audioCtx; }
+function playPcm(buf) {
+  const ctx = ensureCtx();
+  const rate = new DataView(buf).getUint32(0, true);
+  const pcm = new Int16Array(buf, 4);
+  const audio = ctx.createBuffer(1, pcm.length, rate);
+  const ch = audio.getChannelData(0);
+  for (let i = 0; i < pcm.length; i++) ch[i] = pcm[i] / 32768;
+  const src = ctx.createBufferSource(); src.buffer = audio; src.connect(ctx.destination);
+  playHead = Math.max(playHead, ctx.currentTime + 0.02);
+  src.start(playHead); playHead += audio.duration;
+  sources.push(src);
+  src.onended = () => {
+    sources = sources.filter(s => s !== src);
+    if (!sources.length && ws && ws.readyState === 1) ws.send(JSON.stringify({type: 'playback_done'}));
+  };
+}
+function stopPlayback() { sources.forEach(s => { try { s.stop(); } catch (e) {} }); sources = []; playHead = 0; }
+
+// ---- mic: AudioWorklet downsamples to 16 kHz int16 and posts 20 ms frames ----
+const workletSrc = `
+class Down extends AudioWorkletProcessor {
+  constructor() { super(); this.ratio = sampleRate / 16000; this.acc = []; this.pos = 0; }
+  process(inputs) {
+    const x = inputs[0][0]; if (!x) return true;
+    for (; this.pos < x.length; this.pos += this.ratio) this.acc.push(x[Math.floor(this.pos)]);
+    this.pos -= x.length;
+    while (this.acc.length >= 320) {
+      const f = this.acc.splice(0, 320), out = new Int16Array(320);
+      for (let i = 0; i < 320; i++) out[i] = Math.max(-1, Math.min(1, f[i])) * 32767;
+      this.port.postMessage(out.buffer, [out.buffer]);
+    }
+    return true;
+  }
+}
+registerProcessor('down', Down);`;
+
+async function startCall() {
+  if (!ws || ws.readyState !== 1) await connect();
+  const ctx = ensureCtx(); await ctx.resume();
+  micStream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true, channelCount: 1}});
+  await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([workletSrc], {type: 'application/javascript'})));
+  workletNode = new AudioWorkletNode(ctx, 'down');
+  workletNode.port.onmessage = e => { if (ws.readyState === 1) ws.send(e.data); };
+  ctx.createMediaStreamSource(micStream).connect(workletNode);
+  callOn = true; document.getElementById('call').textContent = 'End call'; stateEl.textContent = 'On call';
+}
+function endCall() {
+  if (micStream) micStream.getTracks().forEach(t => t.stop());
+  if (workletNode) workletNode.disconnect();
+  stopPlayback(); callOn = false;
+  document.getElementById('call').textContent = 'Start call'; stateEl.textContent = 'Call ended';
+}
+
+document.getElementById('call').onclick = () => callOn ? endCall() : startCall().catch(e => addMeta('Mic error: ' + e.message));
+document.getElementById('reset').onclick = async () => {
+  if (!ws || ws.readyState !== 1) await connect();
+  logEl.innerHTML = ''; ws.send(JSON.stringify({type: 'reset'}));
+};
+document.getElementById('typed').onkeydown = async e => {
+  if (e.key !== 'Enter' || !e.target.value.trim()) return;
+  if (!ws || ws.readyState !== 1) await connect();
+  ensureCtx().resume();
+  addMsg('you', e.target.value); ws.send(JSON.stringify({type: 'text', text: e.target.value})); e.target.value = '';
+};
+</script>
+</body>
+</html>

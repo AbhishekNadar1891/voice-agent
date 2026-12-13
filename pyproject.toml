@@ -1,0 +1,8 @@
+[project]
+name = "voice-agent"
+version = "0.1.0"
+description = "Hinglish voice agent that takes restaurant phone orders, with latency, STT and task-success evals"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
