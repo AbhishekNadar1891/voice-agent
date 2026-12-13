@@ -57,7 +57,7 @@ class OllamaClient:
     """Local models through Ollama's /api/chat (free, no key). Default: qwen2.5:7b."""
 
     def __init__(self, model: str | None = None, host: str | None = None,
-                 temperature: float = 0.2, num_ctx: int = 8192, timeout: float = 120):
+                 temperature: float = 0.0, num_ctx: int = 8192, timeout: float = 120):
         self.model = model or os.getenv("VOICE_AGENT_MODEL", "qwen2.5:7b")
         self.host = (host or os.getenv("OLLAMA_HOST", "http://localhost:11434")).rstrip("/")
         self.options = {"temperature": temperature, "num_ctx": num_ctx}
@@ -104,7 +104,7 @@ class OpenAICompatibleClient:
     """Any /v1/chat/completions endpoint with tool calling (Groq, OpenRouter, vLLM, OpenAI...)."""
 
     def __init__(self, model: str | None = None, base_url: str | None = None,
-                 api_key: str | None = None, temperature: float = 0.2, timeout: float = 120):
+                 api_key: str | None = None, temperature: float = 0.0, timeout: float = 120):
         self.model = model or os.getenv("VOICE_AGENT_MODEL", "")
         self.base_url = (base_url or os.getenv("VOICE_AGENT_BASE_URL", "")).rstrip("/")
         self.api_key = api_key or os.getenv("VOICE_AGENT_API_KEY", "")
