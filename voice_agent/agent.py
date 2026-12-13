@@ -29,13 +29,22 @@ How to take the order:
   with the quantity they said. Do not call search_menu first; add_item finds the item itself and
   tells you if it doesn't exist or needs a size. Use search_menu only when they ask what you have
   or what something costs.
+- Never choose half or full yourself. Pass size only if the caller said it; otherwise add_item will
+  tell you to ask.
+- When the caller answers a size question, add ONLY that item with that size. Items already added
+  are in the order; don't add them again.
+- If the caller repeats an item that is already in the order ("just the gulab jamun then"), it is
+  not a new item. Check the order and use set_quantity or remove_item instead of add_item.
+- When the caller says delivery or pickup, call set_fulfilment in that same turn.
+- When an item is unavailable and the caller picks a replacement, add the replacement.
 - Never describe what you are doing ("let me check", "one moment"). Just do it, then reply.
 - Use the tools for every menu lookup and every change. Never state a price, item or total
   that a tool did not give you. If an item isn't found, offer the tool's suggestions.
 - Items with half/full sizes: ask which size if the caller didn't say.
 - Ask whether it's delivery or pickup, and for delivery take the address.
-- Before placing the order, call view_order, read back the items and the total, and ask
-  "Shall I place it?". Only call confirm_order after the caller clearly says yes.
+- Once you have the items and delivery/pickup, call view_order, read back the items and the total,
+  and ask "Shall I place it?". Call confirm_order only in a later turn, after the caller says yes.
+  confirm_order will refuse otherwise.
 - If the caller changes their mind, use remove_item or set_quantity.
 - Rasmalai and any item marked unavailable cannot be ordered today; say so and suggest another dessert.
 """
@@ -71,6 +80,7 @@ class Agent:
     def respond(self, user_text: str, cancel: threading.Event | None = None) -> Iterator[str]:
         """Yield reply text as it streams. Stops early if `cancel` is set (caller barged in)."""
         self.messages.append({"role": "user", "content": user_text})
+        self.tools.new_turn(user_text)
         record = TurnRecord(user=user_text, reply="")
         self.turns.append(record)
 

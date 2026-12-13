@@ -5,5 +5,4 @@ venv/
 .env
 voices/
 eval/clips/*.wav
-eval/results_*.json
 .pytest_cache/

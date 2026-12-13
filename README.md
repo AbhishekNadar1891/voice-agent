@@ -34,6 +34,7 @@ flowchart LR
 | Decision | Why |
 |---|---|
 | **The LLM never does arithmetic or quotes prices from memory** | Every item, price and total comes from a tool. The model decides *what the caller wants*; `order.py` decides whether it's valid and what it costs. The task eval counts any spoken price no tool returned. |
+| **Rules the model kept breaking moved into code** | The first Qwen 2.5 7B run placed 10 of 50 orders before the caller said yes, despite the prompt. Now `confirm_order` itself refuses unless the order was read back in an earlier turn, hasn't changed since, and the caller's last words are a yes. Repeated identical `add_item` calls in one turn are ignored, and "full veg biryani" passed as an item name is split into item + size. |
 | **Ambiguous names get a question, not a guess** | "Chicken" matches four dishes. The matcher returns suggestions instead of silently picking Chicken 65. Typos and transliterations (*panir*, *zeera*, *biriyani*, Devanagari) still match. |
 | **Stream everything** | The reply is cut into sentences as the model writes, and the first sentence goes to TTS while the model is still writing the second. Latency is to the *first* audio, not the whole reply. |
 | **End-of-turn silence is a measured trade-off** | Waiting 600 ms after the caller stops is the biggest single chunk of latency. Shorter feels snappier but cuts people off mid-thought ("do butter naan... aur ek dal"). The latency eval reports both sides at 400/600/800 ms. |
@@ -41,7 +42,7 @@ flowchart LR
 | **Menu names in the Whisper prompt** | `initial_prompt` lists the dishes so Whisper spells *makhani* and *manchurian* correctly. The STT eval measures it on and off. |
 | **WER isn't enough for Hinglish** | Whisper often writes Hindi words in Devanagari; that scores as 100% wrong against a Roman reference even when it heard you. The STT eval also checks whether the items and quantities pulled from the transcript are right, which is what matters for an order. |
 | **A rule-based baseline** | `baseline.py` parses orders with keywords and calls the same tools. It runs the app and CI with no model, and gives the LLM a floor to beat. |
-| **Pluggable models** | LLM, STT and TTS are injected, so the 50 tests run with fakes and no downloads. |
+| **Pluggable models** | LLM, STT and TTS are injected, so the 55 tests run with fakes and no downloads. |
 
 ## Results
 
@@ -100,7 +101,7 @@ No GPU or no Ollama? `VOICE_AGENT_PROVIDER=rules` runs the baseline, and
 faster-whisper README (GPU section) or use the CPU setting above.
 
 ```bash
-pytest -q        # 50 tests, no models or network needed
+pytest -q        # 55 tests, no models or network needed
 ```
 
 ## Project layout
@@ -126,7 +127,7 @@ eval/
   run_task_eval.py                    task success, hallucinated prices, early placement
   run_latency_eval.py                 voice-to-voice latency by stage
   record_clips.py, run_wer_eval.py    STT accuracy on your own recordings
-tests/                                50 tests with fake models
+tests/                                55 tests with fake models
 docs/WALKTHROUGH.md                   how each piece works, for interviews
 ```
 

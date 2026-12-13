@@ -116,7 +116,67 @@ def test_tools_return_errors_not_exceptions(menu):
     assert ex.call("view_order", {})["order"]["subtotal"] == 50 * 2 + 560
     assert ex.call("confirm_order", {})["ok"] is False  # no mode yet
     assert ex.call("set_fulfilment", {"mode": "pickup"})["ok"]
+    ex.call("view_order", {})
+    ex.new_turn("haan, place kar do")
     assert ex.call("confirm_order", {})["placed"] is True
+
+
+def _ready(menu):
+    ex = ToolExecutor(menu, Order(menu))
+    ex.new_turn("two coke, pickup")
+    ex.call("add_item", {"item": "coke", "quantity": 2})
+    ex.call("set_fulfilment", {"mode": "pickup"})
+    return ex
+
+
+def test_confirm_needs_readback_in_an_earlier_turn(menu):
+    ex = _ready(menu)
+    ex.call("view_order", {})
+    assert ex.call("confirm_order", {})["ok"] is False      # same turn as the read-back
+    ex.new_turn("yes")
+    assert ex.call("confirm_order", {})["placed"] is True
+
+
+def test_confirm_refused_without_readback_or_after_change(menu):
+    ex = _ready(menu)
+    ex.new_turn("yes")
+    assert "view_order" in ex.call("confirm_order", {})["error"]  # never read back
+    ex.call("view_order", {})
+    ex.new_turn("add a lassi")
+    ex.call("add_item", {"item": "sweet lassi", "quantity": 1})
+    ex.new_turn("yes")
+    assert ex.call("confirm_order", {})["ok"] is False          # order changed since read-back
+
+
+def test_confirm_refused_without_yes(menu):
+    ex = _ready(menu)
+    ex.call("view_order", {})
+    for text in ("wait, one more thing", "nahi, ruko", "what is the total?"):
+        ex.new_turn(text)
+        assert ex.call("confirm_order", {})["ok"] is False, text
+    ex.new_turn("Haan ji, place kar do.")
+    assert ex.call("confirm_order", {})["placed"] is True
+
+
+def test_duplicate_add_in_same_turn_ignored(menu):
+    ex = ToolExecutor(menu, Order(menu))
+    ex.new_turn("ek chicken tikka")
+    ex.call("add_item", {"item": "chicken tikka", "quantity": 1})
+    r = ex.call("add_item", {"item": "Chicken Tikka", "quantity": 1})
+    assert r["duplicate"] and ex.order.lines[0].qty == 1
+    ex.new_turn("one more chicken tikka")
+    r = ex.call("add_item", {"item": "chicken tikka", "quantity": 1})
+    assert ex.order.lines[0].qty == 2 and "already in the order" in r["warning"]
+
+
+def test_size_and_qty_inside_item_name(menu):
+    ex = ToolExecutor(menu, Order(menu))
+    ex.new_turn("full veg biryani, half chicken biryani")
+    assert ex.call("add_item", {"item": "full veg biryani", "quantity": 1})["ok"]
+    assert ex.call("add_item", {"item": "Chicken Biryani (half)", "quantity": 1})["ok"]
+    assert ex.call("add_item", {"item": "murgh makhani full", "quantity": 1})["ok"]
+    assert ex.order.canonical() == [("butter_chicken", "full", 1), ("chicken_biryani", "half", 1),
+                                    ("veg_biryani", "full", 1)]
 
 
 def test_search_tool_flags_unavailable(menu):
